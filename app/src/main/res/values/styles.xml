@@ -1,0 +1,111 @@
+<resources>
+    <attr name="viewerTonalButtonStyle" format="reference" />
+    <style name="Theme.KonomiTVViewer" parent="Theme.Material3.Light.NoActionBar">
+        <item name="viewerTonalButtonStyle">@style/Widget.Viewer.Button.Tonal</item>
+        <item name="materialButtonStyle">@style/Widget.Viewer.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Viewer.Button.Outlined</item>
+        <item name="borderlessButtonStyle">@style/Widget.Viewer.Button.Text</item>
+        <item name="textInputStyle">@style/Widget.Viewer.TextInput</item>
+        <item name="bottomNavigationStyle">@style/Widget.Viewer.BottomNavigation</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Viewer.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.Viewer.CastButton" parent="">
+        <item name="mediaRouteButtonTint">#8A63CD</item>
+    </style>
+
+    <style name="ShapeAppearance.Viewer.Control" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="TextAppearance.Viewer.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.Viewer.Button" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.Viewer.Control</item>
+        <item name="android:textAppearance">@style/TextAppearance.Viewer.Button</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">4dp</item>
+        <item name="android:insetBottom">4dp</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+    </style>
+
+    <style name="Widget.Viewer.Button.Outlined" parent="Widget.Viewer.Button">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Material3.Button.TextButton</item>
+        <item name="android:textColor">@color/m3_text_button_foreground_color_selector</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="strokeColor">@color/m3_button_outline_color_selector</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/m3_text_button_ripple_color_selector</item>
+    </style>
+
+    <style name="Widget.Viewer.Button.Tonal" parent="Widget.Viewer.Button">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Material3.Button.TonalButton</item>
+        <item name="rippleColor">@color/m3_tonal_button_ripple_color_selector</item>
+    </style>
+
+    <style name="Widget.Viewer.Button.Text" parent="Widget.Viewer.Button.Outlined">
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.Viewer.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearance">@style/ShapeAppearance.Viewer.Control</item>
+    </style>
+
+    <style name="Widget.Viewer.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemActiveIndicatorStyle">@style/Widget.Viewer.BottomNavigation.Indicator</item>
+    </style>
+
+    <style name="Widget.Viewer.BottomNavigation.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="shapeAppearance">@style/ShapeAppearance.Viewer.Control</item>
+    </style>
+
+    <style name="Widget.Viewer.Button.DialogConfirm" parent="Widget.Viewer.Button">
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+
+    <style name="MaterialAlertDialog.Viewer" parent="MaterialAlertDialog.Material3">
+        <item name="shapeAppearance">@style/ShapeAppearance.Viewer.Control</item>
+    </style>
+
+    <style name="ThemeOverlay.Viewer.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.Viewer</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Viewer.Button.DialogConfirm</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Viewer.Button.Outlined</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Viewer.Button.Outlined</item>
+    </style>
+
+    <string name="app_name">KonomiTV Viewer</string>
+    <style name="TextAppearance.Viewer.Headline" parent="">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Viewer.Title" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Viewer.Subtitle" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="TextAppearance.Viewer.Body" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="TextAppearance.Viewer.Caption" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="TextAppearance.Viewer.Dense.Title" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="TextAppearance.Viewer.Dense.Caption" parent="">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+</resources>

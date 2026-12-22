@@ -1,0 +1,15 @@
+--- iptv_recorder.py
++++ iptv_recorder.py
+@@ -6,2 +6,3 @@
+ """
++import epg
+ import json
+@@ -163,2 +164,4 @@
+     def do_GET(self):
++        if self.path.partition("?")[0] == "/epg/xmltv":
++            return epg.serve(self, TOKEN)
+         if not self.authed():
+@@ -269,2 +272,3 @@
+     load_jobs()
++    threading.Thread(target=epg.worker, daemon=True).start()
+     threading.Thread(target=scheduler, daemon=True).start()

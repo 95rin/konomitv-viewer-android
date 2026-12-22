@@ -1,0 +1,4 @@
+<resources>
+    <!-- Overrides the Media3 notification channel name shown in system settings. -->
+    <string name="default_notification_channel_name">再生中</string>
+</resources>

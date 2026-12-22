@@ -1,0 +1,567 @@
+[
+    {
+        "display_channel_id":  "sky518",
+        "epg_channel_id":  "sky518",
+        "name":  "フェニックステレビ"
+    },
+    {
+        "display_channel_id":  "sky521",
+        "epg_channel_id":  "sky521",
+        "name":  "囲碁・将棋ch"
+    },
+    {
+        "display_channel_id":  "sky523",
+        "epg_channel_id":  "sky523",
+        "name":  "ショップチャンネル"
+    },
+    {
+        "display_channel_id":  "sky525",
+        "epg_channel_id":  "sky525",
+        "name":  "QVC"
+    },
+    {
+        "display_channel_id":  "sky527",
+        "epg_channel_id":  "sky527",
+        "name":  "ジュエリー☆GSTV"
+    },
+    {
+        "display_channel_id":  "sky528",
+        "epg_channel_id":  "sky528",
+        "name":  "セレクトショッピング"
+    },
+    {
+        "display_channel_id":  "sky529",
+        "epg_channel_id":  "sky529",
+        "name":  "ベターライフ"
+    },
+    {
+        "display_channel_id":  "sky535",
+        "epg_channel_id":  "sky535",
+        "name":  "ヌーヴェルパラダイス"
+    },
+    {
+        "display_channel_id":  "sky536",
+        "epg_channel_id":  "sky536",
+        "name":  "パチテレ!"
+    },
+    {
+        "display_channel_id":  "sky537",
+        "epg_channel_id":  "sky537",
+        "name":  "サイトセブンTV"
+    },
+    {
+        "display_channel_id":  "sky540",
+        "epg_channel_id":  "sky540",
+        "name":  "釣りビジョンHD"
+    },
+    {
+        "display_channel_id":  "sky544",
+        "epg_channel_id":  "sky544",
+        "name":  "旅チャンネル"
+    },
+    {
+        "display_channel_id":  "sky546",
+        "epg_channel_id":  "sky546",
+        "name":  "鉄道チャンネル"
+    },
+    {
+        "display_channel_id":  "sky565",
+        "epg_channel_id":  "sky565",
+        "name":  "BBCニュース"
+    },
+    {
+        "display_channel_id":  "sky566",
+        "epg_channel_id":  "sky566",
+        "name":  "CNNj"
+    },
+    {
+        "display_channel_id":  "sky567",
+        "epg_channel_id":  "sky567",
+        "name":  "CNN U.S."
+    },
+    {
+        "display_channel_id":  "sky568",
+        "epg_channel_id":  "sky568",
+        "name":  "大富チャンネル"
+    },
+    {
+        "display_channel_id":  "sky570",
+        "epg_channel_id":  "sky570",
+        "name":  "日経CNBC"
+    },
+    {
+        "display_channel_id":  "sky571",
+        "epg_channel_id":  "sky571",
+        "name":  "日テレNEWS24"
+    },
+    {
+        "display_channel_id":  "sky572",
+        "epg_channel_id":  "sky572",
+        "name":  "TBS NEWS"
+    },
+    {
+        "display_channel_id":  "sky580",
+        "epg_channel_id":  "sky580",
+        "name":  "スポーツライブ+"
+    },
+    {
+        "display_channel_id":  "sky584",
+        "epg_channel_id":  "sky584",
+        "name":  "スポーツライブ+ 2"
+    },
+    {
+        "display_channel_id":  "sky585",
+        "epg_channel_id":  "sky585",
+        "name":  "スカチャン5"
+    },
+    {
+        "display_channel_id":  "sky587",
+        "epg_channel_id":  "sky587",
+        "name":  "スカチャン7"
+    },
+    {
+        "display_channel_id":  "sky588",
+        "epg_channel_id":  "sky588",
+        "name":  "スカチャン8"
+    },
+    {
+        "display_channel_id":  "sky600",
+        "epg_channel_id":  "sky600",
+        "name":  "サムライTV"
+    },
+    {
+        "display_channel_id":  "sky601",
+        "epg_channel_id":  "sky601",
+        "name":  "ゴルフネットワーク"
+    },
+    {
+        "display_channel_id":  "sky602",
+        "epg_channel_id":  "sky602",
+        "name":  "GAORA"
+    },
+    {
+        "display_channel_id":  "sky603",
+        "epg_channel_id":  "sky603",
+        "name":  "J SPORTS 1"
+    },
+    {
+        "display_channel_id":  "sky604",
+        "epg_channel_id":  "sky604",
+        "name":  "J SPORTS 2"
+    },
+    {
+        "display_channel_id":  "sky605",
+        "epg_channel_id":  "sky605",
+        "name":  "J SPORTS 4"
+    },
+    {
+        "display_channel_id":  "sky606",
+        "epg_channel_id":  "sky606",
+        "name":  "J SPORTS 3"
+    },
+    {
+        "display_channel_id":  "sky607",
+        "epg_channel_id":  "sky607",
+        "name":  "スカイA"
+    },
+    {
+        "display_channel_id":  "sky608",
+        "epg_channel_id":  "sky608",
+        "name":  "日テレジータス"
+    },
+    {
+        "display_channel_id":  "sky609",
+        "epg_channel_id":  "sky609",
+        "name":  "刺激ストロングチャン"
+    },
+    {
+        "display_channel_id":  "sky611",
+        "epg_channel_id":  "sky611",
+        "name":  "テレ朝チャンネル1"
+    },
+    {
+        "display_channel_id":  "sky612",
+        "epg_channel_id":  "sky612",
+        "name":  "テレ朝チャンネル2"
+    },
+    {
+        "display_channel_id":  "sky613",
+        "epg_channel_id":  "sky613",
+        "name":  "フジテレビNEXT"
+    },
+    {
+        "display_channel_id":  "sky614",
+        "epg_channel_id":  "sky614",
+        "name":  "フジテレビONE"
+    },
+    {
+        "display_channel_id":  "sky615",
+        "epg_channel_id":  "sky615",
+        "name":  "フジテレビTWO"
+    },
+    {
+        "display_channel_id":  "sky616",
+        "epg_channel_id":  "sky616",
+        "name":  "TBSチャンネル1"
+    },
+    {
+        "display_channel_id":  "sky617",
+        "epg_channel_id":  "sky617",
+        "name":  "TBSチャンネル2"
+    },
+    {
+        "display_channel_id":  "sky618",
+        "epg_channel_id":  "sky618",
+        "name":  "メ~テレNEXT"
+    },
+    {
+        "display_channel_id":  "sky619",
+        "epg_channel_id":  "sky619",
+        "name":  "日テレプラス"
+    },
+    {
+        "display_channel_id":  "sky620",
+        "epg_channel_id":  "sky620",
+        "name":  "ディズニーCh"
+    },
+    {
+        "display_channel_id":  "sky621",
+        "epg_channel_id":  "sky621",
+        "name":  "WOWOWプライム"
+    },
+    {
+        "display_channel_id":  "sky622",
+        "epg_channel_id":  "sky622",
+        "name":  "WOWOWライブ"
+    },
+    {
+        "display_channel_id":  "sky623",
+        "epg_channel_id":  "sky623",
+        "name":  "WOWOWシネマ"
+    },
+    {
+        "display_channel_id":  "sky625",
+        "epg_channel_id":  "sky625",
+        "name":  "BS10プレミアム"
+    },
+    {
+        "display_channel_id":  "sky628",
+        "epg_channel_id":  "sky628",
+        "name":  "衛星劇場"
+    },
+    {
+        "display_channel_id":  "sky629",
+        "epg_channel_id":  "sky629",
+        "name":  "東映チャンネル"
+    },
+    {
+        "display_channel_id":  "sky630",
+        "epg_channel_id":  "sky630",
+        "name":  "WOWOWプラス"
+    },
+    {
+        "display_channel_id":  "sky631",
+        "epg_channel_id":  "sky631",
+        "name":  "ザ・シネマ"
+    },
+    {
+        "display_channel_id":  "sky632",
+        "epg_channel_id":  "sky632",
+        "name":  "ムービープラス"
+    },
+    {
+        "display_channel_id":  "sky633",
+        "epg_channel_id":  "sky633",
+        "name":  "映画・chNECO"
+    },
+    {
+        "display_channel_id":  "sky634",
+        "epg_channel_id":  "sky634",
+        "name":  "日本映画専門ch"
+    },
+    {
+        "display_channel_id":  "sky635",
+        "epg_channel_id":  "sky635",
+        "name":  "V☆パラダイス"
+    },
+    {
+        "display_channel_id":  "sky636",
+        "epg_channel_id":  "sky636",
+        "name":  "エキサイティングGP"
+    },
+    {
+        "display_channel_id":  "sky638",
+        "epg_channel_id":  "sky638",
+        "name":  "ミュージック・エア"
+    },
+    {
+        "display_channel_id":  "sky639",
+        "epg_channel_id":  "sky639",
+        "name":  "MusicJapan"
+    },
+    {
+        "display_channel_id":  "sky640",
+        "epg_channel_id":  "sky640",
+        "name":  "MTV"
+    },
+    {
+        "display_channel_id":  "sky641",
+        "epg_channel_id":  "sky641",
+        "name":  "エムオン!"
+    },
+    {
+        "display_channel_id":  "sky642",
+        "epg_channel_id":  "sky642",
+        "name":  "スペースシャワーTV"
+    },
+    {
+        "display_channel_id":  "sky644",
+        "epg_channel_id":  "sky644",
+        "name":  "歌謡ポップス"
+    },
+    {
+        "display_channel_id":  "sky645",
+        "epg_channel_id":  "sky645",
+        "name":  "グラフィティTV"
+    },
+    {
+        "display_channel_id":  "sky649",
+        "epg_channel_id":  "sky649",
+        "name":  "ミステリーチャンネル"
+    },
+    {
+        "display_channel_id":  "sky650",
+        "epg_channel_id":  "sky650",
+        "name":  "アクションチャンネル"
+    },
+    {
+        "display_channel_id":  "sky651",
+        "epg_channel_id":  "sky651",
+        "name":  "Dlife"
+    },
+    {
+        "display_channel_id":  "sky654",
+        "epg_channel_id":  "sky654",
+        "name":  "LaLaTV"
+    },
+    {
+        "display_channel_id":  "sky655",
+        "epg_channel_id":  "sky655",
+        "name":  "アジドラ"
+    },
+    {
+        "display_channel_id":  "sky656",
+        "epg_channel_id":  "sky656",
+        "name":  "KBS World"
+    },
+    {
+        "display_channel_id":  "sky657",
+        "epg_channel_id":  "sky657",
+        "name":  "KNTV"
+    },
+    {
+        "display_channel_id":  "sky658",
+        "epg_channel_id":  "sky658",
+        "name":  "Mnet"
+    },
+    {
+        "display_channel_id":  "sky659",
+        "epg_channel_id":  "sky659",
+        "name":  "MONDOTV"
+    },
+    {
+        "display_channel_id":  "sky660",
+        "epg_channel_id":  "sky660",
+        "name":  "ファミリー劇場"
+    },
+    {
+        "display_channel_id":  "sky661",
+        "epg_channel_id":  "sky661",
+        "name":  "ホームドラマch"
+    },
+    {
+        "display_channel_id":  "sky662",
+        "epg_channel_id":  "sky662",
+        "name":  "時代劇専門ch"
+    },
+    {
+        "display_channel_id":  "sky663",
+        "epg_channel_id":  "sky663",
+        "name":  "アイドル・Pigoo"
+    },
+    {
+        "display_channel_id":  "sky667",
+        "epg_channel_id":  "sky667",
+        "name":  "AT-X"
+    },
+    {
+        "display_channel_id":  "sky668",
+        "epg_channel_id":  "sky668",
+        "name":  "カートゥーン"
+    },
+    {
+        "display_channel_id":  "sky669",
+        "epg_channel_id":  "sky669",
+        "name":  "キッズステーション"
+    },
+    {
+        "display_channel_id":  "sky670",
+        "epg_channel_id":  "sky670",
+        "name":  "アニマックス"
+    },
+    {
+        "display_channel_id":  "sky672",
+        "epg_channel_id":  "sky672",
+        "name":  "ディズニージュニア"
+    },
+    {
+        "display_channel_id":  "sky674",
+        "epg_channel_id":  "sky674",
+        "name":  "ヒストリーチャンネル"
+    },
+    {
+        "display_channel_id":  "sky675",
+        "epg_channel_id":  "sky675",
+        "name":  "ナショジオ"
+    },
+    {
+        "display_channel_id":  "sky676",
+        "epg_channel_id":  "sky676",
+        "name":  "ディスカバリー"
+    },
+    {
+        "display_channel_id":  "sky677",
+        "epg_channel_id":  "sky677",
+        "name":  "アニマルプラネット"
+    },
+    {
+        "display_channel_id":  "sky680",
+        "epg_channel_id":  "sky680",
+        "name":  "JLC680"
+    },
+    {
+        "display_channel_id":  "sky681",
+        "epg_channel_id":  "sky681",
+        "name":  "JLC681"
+    },
+    {
+        "display_channel_id":  "sky682",
+        "epg_channel_id":  "sky682",
+        "name":  "JLC682"
+    },
+    {
+        "display_channel_id":  "sky683",
+        "epg_channel_id":  "sky683",
+        "name":  "JLC683"
+    },
+    {
+        "display_channel_id":  "sky684",
+        "epg_channel_id":  "sky684",
+        "name":  "JLC684"
+    },
+    {
+        "display_channel_id":  "sky688",
+        "epg_channel_id":  "sky688",
+        "name":  "グリーンch"
+    },
+    {
+        "display_channel_id":  "sky690",
+        "epg_channel_id":  "sky690",
+        "name":  "SPEEDチャンネル"
+    },
+    {
+        "display_channel_id":  "sky691",
+        "epg_channel_id":  "sky691",
+        "name":  "SPEEDチャンネル"
+    },
+    {
+        "display_channel_id":  "sky692",
+        "epg_channel_id":  "sky692",
+        "name":  "SPEEDチャンネル"
+    },
+    {
+        "display_channel_id":  "sky701",
+        "epg_channel_id":  "sky701",
+        "name":  "地方競馬ナイン"
+    },
+    {
+        "display_channel_id":  "sky702",
+        "epg_channel_id":  "sky702",
+        "name":  "地方競馬ナイン"
+    },
+    {
+        "display_channel_id":  "sky942",
+        "epg_channel_id":  "sky942",
+        "name":  "kmpチャンネル"
+    },
+    {
+        "display_channel_id":  "sky943",
+        "epg_channel_id":  "sky943",
+        "name":  "プレイボーイch"
+    },
+    {
+        "display_channel_id":  "sky944",
+        "epg_channel_id":  "sky944",
+        "name":  "レインボーチャンネル"
+    },
+    {
+        "display_channel_id":  "sky945",
+        "epg_channel_id":  "sky945",
+        "name":  "ミッドナイト・ブルー"
+    },
+    {
+        "display_channel_id":  "sky946",
+        "epg_channel_id":  "sky946",
+        "name":  "パラダイステレビ"
+    },
+    {
+        "display_channel_id":  "sky947",
+        "epg_channel_id":  "sky947",
+        "name":  "チェリーボム"
+    },
+    {
+        "display_channel_id":  "sky957",
+        "epg_channel_id":  "sky957",
+        "name":  "VENUS"
+    },
+    {
+        "display_channel_id":  "sky958",
+        "epg_channel_id":  "sky958",
+        "name":  "バニラスカイCH"
+    },
+    {
+        "display_channel_id":  "sky959",
+        "epg_channel_id":  "sky959",
+        "name":  "エンタ!959"
+    },
+    {
+        "display_channel_id":  "sky960",
+        "epg_channel_id":  "sky960",
+        "name":  "Zaptv"
+    },
+    {
+        "display_channel_id":  "sky963",
+        "epg_channel_id":  "sky963",
+        "name":  "ダイナマイトTV"
+    },
+    {
+        "display_channel_id":  "sky964",
+        "epg_channel_id":  "sky964",
+        "name":  "AV王"
+    },
+    {
+        "display_channel_id":  "sky965",
+        "epg_channel_id":  "sky965",
+        "name":  "レッドチェリー"
+    },
+    {
+        "display_channel_id":  "sky966",
+        "epg_channel_id":  "sky966",
+        "name":  "Splash"
+    },
+    {
+        "display_channel_id":  "sky967",
+        "epg_channel_id":  "sky967",
+        "name":  "フラミンゴ"
+    }
+]
