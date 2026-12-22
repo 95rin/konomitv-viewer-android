@@ -1,5 +1,6 @@
 package jp.qko.konomitvviewer
 
+import kotlinx.coroutines.isActive
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -56,8 +57,8 @@ class IptvPlaybackActivity : AppCompatActivity() {
     private lateinit var video: PlayerView
 
     private val settings by lazy { SettingsStore(this) }
-    private val relayEnabled get() = intent.hasExtra("channel") && settings.iptvRecTarget == "server" &&
-        settings.iptvServerUrl.isNotBlank() && settings.iptvServerToken.isNotBlank()
+    private val livePlayback get() = if (intent.hasExtra("channel")) settings.iptvPlayback
+        else IptvRoutePolicy.Playback.DIRECT
     private var startup: Job? = null
     private lateinit var loading: ProgressBar
     private var qualityButton: Button? = null
@@ -80,7 +81,11 @@ class IptvPlaybackActivity : AppCompatActivity() {
             !caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
         val selected = settings.iptvQuality
         val cap = selected.effective(cellular)
-        val label = if (selected == IptvQuality.AUTO) "自動" else selected.key
+        val label = when (selected) {
+            IptvQuality.AUTO -> "自動"
+            IptvQuality.ORIGINAL -> "オリジナル"
+            else -> selected.key
+        }
         qualityButton?.text = if (selected == cap) "画質 $label" else "画質 $label（上限480）"
         val player = video.player ?: return
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
@@ -194,11 +199,18 @@ class IptvPlaybackActivity : AppCompatActivity() {
             val record = Button(this)
             recordButton = record
             stage.addView(record, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END))
-            if (relayEnabled) {
+            if (livePlayback == IptvRoutePolicy.Playback.RELAY) {
                 qualityButton = Button(this).apply {
                     setOnClickListener {
-                        settings.iptvQuality = settings.iptvQuality.next()
-                        applyQuality()
+                        val old = settings.iptvQuality
+                        val next = old.next()
+                        settings.iptvQuality = next
+                        if ((old == IptvQuality.ORIGINAL) != (next == IptvQuality.ORIGINAL)) {
+                            releasePlayer()
+                            startRelay(stream)
+                        } else {
+                            applyQuality()
+                        }
                     }
                     stage.addView(this, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START))
                 }
@@ -333,7 +345,7 @@ class IptvPlaybackActivity : AppCompatActivity() {
     }
 
     private fun serverButton(record: Button, channel: String, stream: String, settings: SettingsStore) {
-        if (!relayEnabled) {
+        if (!settings.iptvServerConfigured) {
             record.text = "● 録画"
             record.setOnClickListener {
                 android.widget.Toast.makeText(this, "サーバー未設定", android.widget.Toast.LENGTH_SHORT).show()
@@ -390,21 +402,32 @@ class IptvPlaybackActivity : AppCompatActivity() {
         super.onStart()
         val stream = intent.getStringExtra("stream") ?: return finish()
         video.setCustomErrorMessage(null)
-        if (!relayEnabled) return startPlayer(stream)
+        when (livePlayback) {
+            IptvRoutePolicy.Playback.DIRECT -> startPlayer(stream)
+            IptvRoutePolicy.Playback.UNCONFIGURED -> video.setCustomErrorMessage("サーバー未設定")
+            IptvRoutePolicy.Playback.RELAY -> startRelay(stream)
+        }
+    }
+
+    private fun startRelay(stream: String) {
+        video.setCustomErrorMessage(null)
+        val original = settings.iptvQuality == IptvQuality.ORIGINAL
+        qualityButton?.isVisible = !inPip
         loading.isVisible = true
         connectivity.registerDefaultNetworkCallback(networkChanges)
         observing = true
         applyQuality()
         startup = lifecycleScope.launch {
             val master = try {
-                IptvRelay(settings.iptvServerUrl, settings.iptvServerToken).master(stream)
+                IptvRelay(settings.iptvServerUrl, settings.iptvServerToken).master(stream, original = original)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                if (!isActive) return@launch
                 video.setCustomErrorMessage((e as? IptvRelay.Failure)?.displayText ?: "中継サーバーに接続できません。")
                 return@launch
             } finally {
-                loading.isVisible = false
+                if (isActive) loading.isVisible = false
             }
             startPlayer(master.toString(), relay = true)
         }
@@ -469,6 +492,7 @@ class IptvPlaybackActivity : AppCompatActivity() {
     private fun releasePlayer() {
         startup?.cancel()
         startup = null
+        loading.isVisible = false
         if (observing) {
             observing = false
             connectivity.unregisterNetworkCallback(networkChanges)

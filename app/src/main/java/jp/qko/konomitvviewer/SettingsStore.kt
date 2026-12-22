@@ -11,6 +11,12 @@ class SettingsStore(context: Context) {
     var iptvRecTarget: String
         get() = preferences.getString("iptv_rec_target", "server") ?: "server"
         set(value) = preferences.edit { putString("iptv_rec_target", value) }
+    internal val iptvServerConfigured get() = IptvRoutePolicy.configured(iptvServerUrl, iptvServerToken)
+    internal var iptvRoute: IptvRoute
+        get() = IptvRoutePolicy.resolve(preferences.getString("iptv_route", null), iptvServerConfigured)
+        set(value) = preferences.edit { putString("iptv_route", value.key) }
+    internal val iptvPlayback get() = IptvRoutePolicy.playback(iptvRoute, iptvServerConfigured)
+
     var iptvQuality: IptvQuality
         get() = IptvQuality.entries.firstOrNull { it.key == read("iptv_quality") } ?: IptvQuality.AUTO
         set(value) = preferences.edit { putString("iptv_quality", value.key) }

@@ -105,8 +105,8 @@ class MainActivity : AppCompatActivity() {
             menu.add(0, TV, 0, "テレビ").setIcon(R.drawable.ic_nav_tv)
             menu.add(0, TIMETABLE, 1, "番組表").setIcon(R.drawable.ic_nav_calendar)
             menu.add(0, RECORDINGS, 2, "録画").setIcon(R.drawable.ic_nav_library)
-            menu.add(0, MY_PAGE, 3, "マイページ").setIcon(R.drawable.ic_nav_person)
-            menu.add(0, IPTV, 4, "IPTV").setIcon(R.drawable.ic_nav_iptv)
+            menu.add(0, MY_PAGE, 4, "マイページ").setIcon(R.drawable.ic_nav_person)
+            menu.add(0, IPTV, 3, "IPTV").setIcon(R.drawable.ic_nav_iptv)
             setOnItemSelectedListener {
                 showTab(it.itemId)
                 true

@@ -37,6 +37,20 @@ internal class IptvPage(
     private var guide: IptvGuide? = null
     private val updates = mutableListOf<() -> Unit>()
     private lateinit var stop: android.widget.Button
+    private val routes = android.widget.RadioGroup(context).apply { orientation = HORIZONTAL }
+    private val routeButtons = IptvRoute.entries.associateWith { route ->
+        android.widget.RadioButton(context).apply {
+            id = android.view.View.generateViewId()
+            text = if (route == IptvRoute.DIRECT) "直" else "中継"
+            setOnClickListener {
+                settings.iptvRoute = route
+                if (settings.iptvPlayback == IptvRoutePolicy.Playback.UNCONFIGURED) {
+                    android.widget.Toast.makeText(context, "サーバー未設定", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+            routes.addView(this)
+        }
+    }
     private val dialogs = IptvDialogs(context, scope)
 
     init {
@@ -46,6 +60,7 @@ internal class IptvPage(
         header.compactAction("更新") { reload(settings.iptvUrl) }
         addView(header, LayoutParams(-1, -2))
         val actions = LinearLayout(context)
+        actions.addView(routes)
         actions.compactAction("IPTV録画") { dialogs.files() }
         actions.compactAction("録画予約") { dialogs.reservations() }
         stop = actions.compactAction("録画中") { dialogs.stop() }
@@ -71,6 +86,7 @@ internal class IptvPage(
     }
 
     fun open() {
+        routes.check(routeButtons.getValue(settings.iptvRoute).id)
         stop.isVisible = settings.iptvRecTarget == "local" && IptvRecordingService.active.value.isNotEmpty()
         val url = settings.iptvUrl
         if (server != (settings.iptvServerUrl to settings.iptvServerToken) || url != source || (groups.isEmpty() && loading?.isActive != true)) reload(url)

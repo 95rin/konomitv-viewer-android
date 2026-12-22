@@ -8,6 +8,7 @@ class IptvRelayTest {
         val relay = IptvRelay("https://[::1]:8931/base?discard=1#fragment", "a+b&=")
         val source = "channel?name=日本&value=+%20#end"
         val request = relay.lookup(source)
+        assertEquals("original", relay.lookup(source, original = true).url.queryParameter("mode"))
         assertEquals("GET", request.method)
         assertEquals("https", request.url.scheme)
         assertEquals("::1", request.url.host)
@@ -26,9 +27,9 @@ class IptvRelayTest {
     }
 
     @Test fun cellularLimitsDoNotChangeTheSelectedQuality() {
-        val cycle = generateSequence(IptvQuality.AUTO) { it.next() }.take(6).toList()
-        assertEquals(listOf("auto", "1080", "720", "480", "360", "auto"), cycle.map { it.key })
-        assertEquals(listOf(480, 480, 480, 480, 360, 480), cycle.map { it.effective(true).height })
+        val cycle = generateSequence(IptvQuality.AUTO) { it.next() }.take(7).toList()
+        assertEquals(listOf("auto", "original", "1080", "720", "480", "360", "auto"), cycle.map { it.key })
+        assertEquals(listOf(480, Int.MAX_VALUE, 480, 480, 480, 360, 480), cycle.map { it.effective(true).height })
         assertEquals(cycle, cycle.map { it.effective(false) })
         assertEquals(854, IptvQuality.AUTO.effective(true).width)
         assertEquals(1_000_000, IptvQuality.HD.effective(true).bitrate)
