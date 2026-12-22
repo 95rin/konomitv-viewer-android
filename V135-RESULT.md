@@ -25,3 +25,7 @@ Verified `app/build/outputs/apk/debug/output-metadata.json` against the requeste
 - SHA-256 `73673c9831091fefe21260407718a004d233185e4658ff2f1d770a9abfebd956`
 
 No device installation, publishing or server work was performed.
+
+## Source publication
+
+Accumulated v1.34 + v1.35 source changes committed as 485f388 and pushed to origin main (95rin/konomitv-viewer-android); ls-remote verifies refs/heads/main = 485f388f785100d4bbefbc9cff23edebbc3fe2aa. The v1.35 tag can now point at the real source.
