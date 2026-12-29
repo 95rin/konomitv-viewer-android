@@ -22,6 +22,9 @@ import android.os.Build
 import android.util.Rational
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import kotlin.math.roundToInt
@@ -253,6 +256,21 @@ class IptvPlaybackActivity : AppCompatActivity() {
         programmePanel?.isVisible = !inPip &&
             resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
         video.requestLayout()
+
+        if (inPip) return
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                hide(WindowInsetsCompat.Type.systemBars())
+            } else {
+                show(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) updateLayout()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
