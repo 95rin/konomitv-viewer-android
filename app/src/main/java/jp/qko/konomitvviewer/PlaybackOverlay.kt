@@ -28,7 +28,7 @@ internal class PlaybackOverlay(context: Context) : View(context) {
     val videoBounds = RectF()
     var captions = emptyList<CaptionBitmap>()
     var commentTime = 0.0
-    var commentsEnabled = true
+    var commentsEnabled = false
     var muted = ""
     var highlighted = ""
 

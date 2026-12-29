@@ -2,7 +2,7 @@ package jp.qko.konomitvviewer
 
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
-import android.view.KeyEvent
+import android.content.DialogInterface
 import android.view.View
 import android.view.Window
 import com.google.android.material.shape.Shapeable
@@ -40,4 +40,17 @@ internal fun Window.showRemoteFocus() {
 }
 
 internal fun androidx.appcompat.app.AlertDialog.Builder.showWithRemoteFocus() =
-    show().also { it.window?.showRemoteFocus() }
+    show().also { dialog ->
+        val cancel = dialog.getButton(DialogInterface.BUTTON_NEGATIVE)
+        val confirm = dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+        val custom = dialog.findViewById<View>(androidx.appcompat.R.id.customPanel)
+        if (cancel?.visibility == View.VISIBLE && confirm?.visibility == View.VISIBLE &&
+            dialog.listView == null && custom?.visibility != View.VISIBLE
+        ) {
+            // Plain confirmations use the buttons’ native focus indication.
+            cancel.isFocusableInTouchMode = true
+            cancel.requestFocus()
+        } else {
+            dialog.window?.showRemoteFocus()
+        }
+    }

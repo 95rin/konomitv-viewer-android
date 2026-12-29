@@ -20,8 +20,8 @@ android {
         resourceConfigurations += listOf("ja", "en")
         minSdk = 26
         targetSdk = 35
-        versionCode = 37
-        versionName = "1.36"
+        versionCode = 38
+        versionName = "1.37"
     }
     packaging.resources.excludes += listOf(
         "META-INF/*.version", "DebugProbesKt.bin", "kotlin/**/*.kotlin_builtins",

@@ -4,19 +4,25 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.Toast
 import androidx.activity.SystemBarStyle
+import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import java.lang.ref.WeakReference
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -32,13 +38,62 @@ class MainActivity : AppCompatActivity() {
     private lateinit var recordings: CatalogPage
     private lateinit var timetable: TimetablePage
     private lateinit var updates: AppUpdate
+    private data class TabVisit(val tab: Int, val focus: WeakReference<View>? = null)
+    private val history = mutableListOf<TabVisit>()
+    private var lastContentFocus: WeakReference<View>? = null
     private var currentTab = TV
     private lateinit var miniPlayer: MiniPlayer
     private var miniShown = false
     private val miniListener: () -> Unit = { updateMiniPlayer() }
 
+    private var firstBackAt: Long? = null
+    private var exitHint: Toast? = null
+
+    private fun resetExitHint() {
+        firstBackAt = null
+        exitHint?.cancel()
+        exitHint = null
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) resetExitHint()
+    }
+
+    private fun handleRootBack() {
+        if (currentTab == RECORDINGS && recordings.handleRecordingBack()) {
+            resetExitHint()
+            return
+        }
+        if (history.isNotEmpty()) {
+            val previous = history.removeAt(history.lastIndex)
+            // Checking the menu item bypasses the forward navigation listener.
+            navigation.menu.findItem(previous.tab).isChecked = true
+            showTab(previous.tab, previous.focus?.get())
+            return
+        }
+        val now = SystemClock.elapsedRealtime()
+        val first = firstBackAt
+        resetExitHint()
+        if (first == null || now - first > 2_000L) {
+            firstBackAt = now
+            exitHint = Toast.makeText(this, "もう一度戻るを押すと終了確認を表示します", Toast.LENGTH_SHORT)
+            exitHint?.show()
+            return
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("終了しますか？")
+            .setMessage("KonomiTV Viewerを終了します")
+            .setPositiveButton("終了する") { _, _ -> finishAndRemoveTask() }
+            .setNegativeButton("キャンセル", null)
+            .showWithRemoteFocus()
+            .setCanceledOnTouchOutside(true)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        onBackPressedDispatcher.addCallback(this) { handleRootBack() }
         startup("oncreate")
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
 
@@ -108,7 +163,10 @@ class MainActivity : AppCompatActivity() {
             menu.add(0, MY_PAGE, 4, "マイページ").setIcon(R.drawable.ic_nav_person)
             menu.add(0, IPTV, 3, "IPTV").setIcon(R.drawable.ic_nav_iptv)
             setOnItemSelectedListener {
-                showTab(it.itemId)
+                if (it.itemId != currentTab) {
+                    history.add(TabVisit(currentTab, lastContentFocus))
+                    showTab(it.itemId)
+                }
                 true
             }
         }
@@ -148,9 +206,51 @@ class MainActivity : AppCompatActivity() {
         }
         val restoredTab = savedInstanceState?.getInt("tab", TV)
             ?: if (intent.getBooleanExtra(SHOW_RECORDINGS, false)) RECORDINGS else TV
-        navigation.selectedItemId = restoredTab
+        // Remember the page control even when the user moves down to the navigation bar.
+        root.viewTreeObserver.addOnGlobalFocusChangeListener { _, focused ->
+            if (focused != null && content.findFocus() === focused) {
+                lastContentFocus = WeakReference(focused)
+            }
+        }
+        savedInstanceState?.getIntArray("tabHistory")?.forEach { history.add(TabVisit(it)) }
+        navigation.menu.findItem(restoredTab).isChecked = true
         showTab(restoredTab)
         if (savedInstanceState == null) updates.check(manual = false)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val key = event.keyCode
+        if (key != KeyEvent.KEYCODE_GUIDE && key != KeyEvent.KEYCODE_TV_INPUT &&
+            !(key == KeyEvent.KEYCODE_INFO && (currentTab == TV || currentTab == RECORDINGS))
+        ) return super.dispatchKeyEvent(event)
+
+        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+            when (key) {
+                KeyEvent.KEYCODE_GUIDE -> navigation.selectedItemId = TIMETABLE
+                KeyEvent.KEYCODE_TV_INPUT -> navigation.selectedItemId = IPTV
+                KeyEvent.KEYCODE_INFO -> if (currentTab == TV) showLiveInfo()
+                    else recordings.showFocusedRecording()
+            }
+        }
+        return true
+    }
+
+    private fun showLiveInfo() {
+        val live = (PlaybackSessions.target as? PlaybackTarget.Live)?.takeIf { PlaybackSessions.active }
+            ?: (channels.focusedRow()?.playback as? PlaybackTarget.Live) ?: return
+        val recent = (application as ViewerApplication).recentChannels(live.channelId)
+        val channel = recent?.firstOrNull { it.display_channel_id == live.channelId }
+            ?: channels.channelById(live.channelId)
+        val panel = LiveProgramPanel(this, live) {}.apply { bind(channel) }
+        AlertDialog.Builder(this)
+            .setView(panel)
+            .setPositiveButton("閉じる", null)
+            .setOnKeyListener { dialog, key, event ->
+                if (key != KeyEvent.KEYCODE_INFO) return@setOnKeyListener false
+                if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) dialog.dismiss()
+                true
+            }
+            .showWithRemoteFocus()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -199,12 +299,14 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putInt("tab", currentTab)
+        outState.putIntArray("tabHistory", history.map { it.tab }.toIntArray())
         outState.putString("channelTab", channels.selectedChannelTab)
         outState.putBoolean("updatePermissionPending", updates.permissionPending)
         super.onSaveInstanceState(outState)
     }
 
-    private fun showTab(tab: Int) {
+    private fun showTab(tab: Int, restore: View? = null) {
+        if (tab != currentTab) resetExitHint()
         if (currentTab != tab && (currentTab == MY_PAGE || currentTab == RECORDINGS)) {
             currentFocus?.let {
                 getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(it.windowToken, 0)
@@ -220,9 +322,13 @@ class MainActivity : AppCompatActivity() {
             RECORDINGS -> recordings.also { it.loadIfNeeded() }
             else -> channels.also { it.loadIfNeeded() }
         }
+        lastContentFocus = null
         display(page)
         page.post {
             if (page.isInTouchMode || page.parent != content) return@post
+            // Recording rows are recycled after reset and may now represent another item.
+            if (page !== recordings && restore != null && restore.isShown &&
+                restore.isAttachedToWindow && restore.requestFocus()) return@post
             when (page) {
                 channels -> channels.focusFirstRow()
                 recordings -> recordings.focusFirstRow()

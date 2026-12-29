@@ -1,10 +1,9 @@
 package jp.qko.konomitvviewer
 
 import android.content.Context
-import android.view.View
+import android.os.SystemClock
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
-import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
@@ -54,7 +53,9 @@ internal class RecordingToolbar(
     private val start = button("選択") { begin(null) }
     private val playlists = Playlists(context)
     private val browse = button("プレイリスト", playlists::browse)
-    private val cancel = button("終了") {
+    private val cancel = button("終了") { endSelection() }
+
+    private fun endSelection() {
         selecting = false
         selected.clear()
         reload()
@@ -144,13 +145,43 @@ internal class RecordingToolbar(
     fun matches(item: RecordedProgram) = folder == null || folder == files?.match(item)?.folder.orEmpty()
     fun checked(item: RecordedProgram): Boolean? = if (selecting) item.id in selected else null
 
-    fun longClick(anchor: View, item: RecordedProgram) {
-        if (selecting) toggle(item)
-        else PopupMenu(context, anchor).apply {
-            menu.add("複数選択").setOnMenuItemClickListener { begin(item); true }
-            menu.add("削除").setOnMenuItemClickListener { actions.delete(listOf(item)); true }
-            show()
+    fun handleBack(): Boolean {
+        when {
+            selecting -> endSelection()
+            folder != null -> {
+                folder = null
+                reload()
+            }
+            else -> return false
         }
+        return true
+    }
+
+    fun longClick(item: RecordedProgram) {
+        if (selecting) return toggle(item)
+        val options = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            val padding = context.dp(16)
+            setPadding(padding, padding, padding, padding)
+        }
+        val dialog = MaterialAlertDialogBuilder(context).setTitle(item.title).setView(options).create()
+        fun option(label: String, action: () -> Unit) = MaterialButton(context).apply {
+            text = label
+            setOnClickListener {
+                dialog.dismiss()
+                action()
+            }
+            options.addView(this, LinearLayout.LayoutParams(-1, -2))
+        }
+        val first = option("複数選択") { begin(item) }
+        option("削除") { actions.delete(listOf(item)) }
+        // Ignore the repeats and release of the key that opened the menu.
+        val openedAt = SystemClock.uptimeMillis()
+        dialog.setOnKeyListener { _, _, event -> event.downTime < openedAt }
+        first.isFocusableInTouchMode = true
+        dialog.show()
+        first.requestFocus()
+        dialog.window?.showRemoteFocus()
     }
 
     private fun begin(item: RecordedProgram?) {

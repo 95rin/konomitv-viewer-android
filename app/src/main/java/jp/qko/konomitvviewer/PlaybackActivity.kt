@@ -153,8 +153,8 @@ class PlaybackActivity : AppCompatActivity() {
 
     private lateinit var playbackOverlay: PlaybackOverlay
     private lateinit var postButton: MaterialButton
-    private var captionsEnabled = true
-    private var commentsEnabled = true
+    private var captionsEnabled = false
+    private var commentsEnabled = false
     private var captions: CaptionPlayback? = null
     private var overlayUpdates: Job? = null
     private var commentLoad: Job? = null
@@ -265,8 +265,8 @@ class PlaybackActivity : AppCompatActivity() {
         qualityCooldownUntil = savedInstanceState?.getLong("quality_cooldown_until") ?: 0L
         position = if (next == null) savedInstanceState?.getLong("position") ?: 0L else 0L
         startOnOpen = next != null || savedInstanceState?.getBoolean("autoplay") != false
-        captionsEnabled = savedInstanceState?.getBoolean("captions", true) ?: true
-        commentsEnabled = savedInstanceState?.getBoolean("comments", true) ?: true
+        captionsEnabled = savedInstanceState?.getBoolean("captions", false) ?: false
+        commentsEnabled = savedInstanceState?.getBoolean("comments", false) ?: false
         openedAt = SystemClock.elapsedRealtime()
         historyIdentity = viewer.sync.identity
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))

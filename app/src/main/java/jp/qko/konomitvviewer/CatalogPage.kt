@@ -54,7 +54,7 @@ internal class CatalogPage(
     imageLoader: ImageLoader,
     private val api: ApiClient,
     private val paginated: Boolean,
-    onClick: (PlaybackTarget) -> Unit,
+    private val onClick: (PlaybackTarget) -> Unit,
     selectedChannelTab: String? = null,
     extendedClock: () -> Boolean = { false },
     actions: RecordingActions? = null,
@@ -455,6 +455,21 @@ internal class CatalogPage(
         }
     }
 
+    fun focusedRow(): CatalogRow? {
+        val focused = list.findFocus() ?: return null
+        val holder = list.findContainingViewHolder(focused) ?: return null
+        return adapter.currentList.getOrNull(holder.bindingAdapterPosition)?.row
+    }
+
+    fun handleRecordingBack(): Boolean = toolbar?.handleBack() == true
+
+    fun showFocusedRecording() {
+        val target = focusedRow()?.playback as? PlaybackTarget.Recording ?: return
+        onClick(target)
+    }
+
+    fun channelById(id: String) = rows.firstOrNull { it.channel?.display_channel_id == id }?.channel
+
     fun focusFirstRow(): Boolean {
         if (isInTouchMode || !isShown) {
             pendingFirstRow = false
@@ -586,7 +601,7 @@ private class CatalogAdapter(
                     val checked = toolbar?.checked(item)
                     holder.check.isVisible = checked != null
                     holder.check.isChecked = checked == true
-                    holder.itemView.setOnLongClickListener { toolbar?.longClick(it, item); true }
+                    holder.itemView.setOnLongClickListener { toolbar?.longClick(item); true }
                 }
                 holder.title.text = row.title
                 val channelName = (row.playback as? PlaybackTarget.Recording)?.channelName
